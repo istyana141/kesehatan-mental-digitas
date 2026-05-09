@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kesehatan Mental Digital</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    height:100vh;
+    background:linear-gradient(135deg,#021b3a,#0a4d8f,#00152e);
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+}
+
+.container{
+    width:90%;
+    max-width:700px;
+    padding:40px;
+    border-radius:25px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(10px);
+    box-shadow:0 0 30px rgba(0,0,0,0.5);
+    text-align:center;
+    animation:fadeIn 1.5s ease;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.emoji{
+    font-size:80px;
+    animation:float 2s infinite ease-in-out;
+}
+
+@keyframes float{
+    0%{transform:translateY(0);}
+    50%{transform:translateY(-10px);}
+    100%{transform:translateY(0);}
+}
+
+.point{
+    font-size:45px;
+    margin-top:10px;
+    animation:shake 1s infinite;
+}
+
+@keyframes shake{
+    0%{transform:translateX(0);}
+    25%{transform:translateX(-5px);}
+    50%{transform:translateX(5px);}
+    75%{transform:translateX(-5px);}
+    100%{transform:translateX(0);}
+}
+
+h1{
+    margin-top:15px;
+    font-size:35px;
+    color:#8fd3ff;
+}
+
+.case{
+    margin:25px 0;
+    font-size:18px;
+    line-height:1.7;
+}
+
+.buttons{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+button{
+    padding:15px;
+    border:none;
+    border-radius:15px;
+    font-size:16px;
+    cursor:pointer;
+    background:linear-gradient(45deg,#1d8fff,#66c7ff);
+    color:white;
+    font-weight:bold;
+    transition:0.3s;
+    box-shadow:0 5px 15px rgba(0,0,0,0.3);
+}
+
+button:hover{
+    transform:scale(1.05);
+    background:linear-gradient(45deg,#66c7ff,#1d8fff);
+}
+
+.result{
+    margin-top:25px;
+    padding:20px;
+    border-radius:15px;
+    background:rgba(255,255,255,0.1);
+    display:none;
+    animation:fadeIn 1s ease;
+}
+
+.footer{
+    margin-top:25px;
+    font-size:14px;
+    color:#cfe9ff;
+}
+
+.stars{
+    position:absolute;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    overflow:hidden;
+    z-index:-1;
+}
+
+.stars span{
+    position:absolute;
+    width:3px;
+    height:3px;
+    background:white;
+    border-radius:50%;
+    animation:blink 2s infinite alternate;
+}
+
+@keyframes blink{
+    from{opacity:0.2;}
+    to{opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars">
+    <span style="top:10%;left:20%;"></span>
+    <span style="top:30%;left:70%;"></span>
+    <span style="top:50%;left:40%;"></span>
+    <span style="top:80%;left:60%;"></span>
+    <span style="top:15%;left:80%;"></span>
+    <span style="top:65%;left:15%;"></span>
+</div>
+
+<div class="container">
+
+    <div class="emoji">😔</div>
+    <div class="point">👉</div>
+
+    <h1>Kesehatan Mental Digital</h1>
+
+    <div class="case">
+        "Saya merasa sedih melihat postingan teman-teman saya
+        yang selalu terlihat mewah dan bahagia."
+    </div>
+
+    <div class="buttons">
+        <button onclick="showResult('scroll')">
+            1. Scroll Terus
+        </button>
+
+        <button onclick="showResult('notif')">
+            2. Matikan Notifikasi
+        </button>
+
+        <button onclick="showResult('eksis')">
+            3. Posting Foto Lama Agar Terlihat Eksis
+        </button>
+    </div>
+
+    <div class="result" id="resultBox"></div>
+
+    <div class="footer">
+        Project Kelompok 3 - SMA 1 BANTAENG
+    </div>
+
+</div>
+
+<script>
+function showResult(choice){
+
+    const resultBox = document.getElementById("resultBox");
+
+    if(choice === "scroll"){
+        resultBox.style.display = "block";
+        resultBox.innerHTML = `
+        <h2>⚠ Dampak Scroll Terus</h2>
+        <p>
+        Terlalu sering membandingkan diri dengan kehidupan orang lain di media sosial
+        bisa membuat kesehatan mental menurun, merasa insecure, dan kehilangan rasa percaya diri.
+        </p>
+        <br>
+        <p>
+        💡 Ingat: Apa yang terlihat di media sosial belum tentu sesuai kenyataan.
+        Fokuslah pada perkembangan dirimu sendiri.
+        </p>
+        `;
+    }
+
+    else if(choice === "notif"){
+        resultBox.style.display = "block";
+        resultBox.innerHTML = `
+        <h2>✅ Dampak Positif</h2>
+        <p>
+        Mematikan notifikasi sementara dapat membantu pikiran menjadi lebih tenang,
+        mengurangi tekanan sosial, dan membuatmu lebih fokus pada kehidupan nyata.
+        </p>
+        <br>
+        <p>
+        🌟 Kamu tidak harus selalu mengikuti kehidupan orang lain untuk merasa berharga.
+        </p>
+        `;
+    }
+
+    else if(choice === "eksis"){
+        resultBox.style.display = "block";
+        resultBox.innerHTML = `
+        <h2>⚠ Dampak Mencari Pengakuan</h2>
+        <p>
+        Memposting sesuatu hanya agar terlihat bahagia atau mewah dapat membuat kita
+        bergantung pada validasi orang lain.
+        </p>
+        <br>
+        <p>
+        💙 Jadilah diri sendiri. Kebahagiaan sejati tidak diukur dari media sosial.
+        </p>
+        `;
+    }
+}
+</script>
+
+</body>
+</html>
